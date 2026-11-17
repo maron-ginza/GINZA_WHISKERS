@@ -1255,4 +1255,77 @@ export const SOURCE_LEDGER_SEED_DATA: SourceLedgerEntry[] = [
       'の明記がある記事のみ採用する——トップページの情報だけで銀座販売と推定しない。' +
       'WebSearchで実在・URL確認（2026-09-27、curl HTTP 200）。',
   },
+  // ───────────────────────────────────────────────────────────────
+  // 2026-11-17追加（マロン指示：スイーツ以外のグルメ情報の収集対象追加）。
+  // マロン提示の33店舗をWebSearch/WebFetchで個別に確認したところ、大多数
+  // （料亭・会員制/紹介制・老舗洋食店等）は自社の公式サイト自体が確認できない、
+  // または確認できても「お知らせ」等の更新される一覧ページが存在しない
+  // （食べログ・ぐるなび等の第三者掲載サイトのみ）ため、自動収集の対象として
+  // 追加できなかった（確認できないものは保留・推測で補わない）。
+  // 以下3件は、公式サイトと、実際に更新されている「お知らせ・イベント」一覧
+  // ページの両方をWebFetchで直接確認できたもの（いずれも2026年11月時点の
+  // 季節限定メニュー・フェア情報の掲載を確認済み）。GOURMET（primaryCategory8）
+  // は既存のCORE_DAILY_BUCKETS（dailySelectionSupport.ts）に4領域目として
+  // 既に存在しており、収集対象の追加以外のロジック変更は不要と判断した。
+  // ───────────────────────────────────────────────────────────────
+  {
+    id: 'ginza-lion-7chome',
+    name: 'ビヤホールライオン 銀座七丁目店（銀座ライオン）',
+    url: 'https://www.ginzalion.jp/event/',
+    category: 'food',
+    tier: 'secondary',
+    language: 'ja',
+    sourceType: 'official_site',
+    reliability: 'high',
+    crawlFrequency: 'weekly',
+    enabled: true,
+    lastCheckedAt: null,
+    lastChangedAt: null,
+    notes:
+      'GOURMET（1934年開業・現存する日本最古のビヤホール。運営は株式会社サッポロ' +
+      'ライオン）。公式サイト内フェア・イベント一覧 https://www.ginzalion.jp/event/ ' +
+      'をWebFetchで実地確認（2026-11-17、ビールフェア等の季節企画の掲載を確認）。' +
+      '会社全体のニュースリリース一覧は https://www.ginzalion.jp/newsrelease/ だが' +
+      '銀座七丁目店に限らない全社告知のため、店舗単位の企画が中心のevent一覧を採用。',
+  },
+  {
+    id: 'tokyo-kaikan-prunier',
+    name: '東京會舘 レストラン プルニエ',
+    url: 'https://www.kaikan.co.jp/news/',
+    category: 'food',
+    tier: 'secondary',
+    language: 'ja',
+    sourceType: 'official_site',
+    reliability: 'high',
+    crawlFrequency: 'weekly',
+    enabled: true,
+    lastCheckedAt: null,
+    lastChangedAt: null,
+    notes:
+      'GOURMET（丸の内・東京會舘2F、フレンチ）。エリアは銀座ではなく丸の内（近隣' +
+      'エリアとして明記すること）。公式サイトのお知らせ一覧 https://www.kaikan.co.jp/news/ ' +
+      'をWebFetchで実地確認（2026-11-17、2026 Christmas・東京會舘オータムフェア2026・' +
+      'おせち2027等の季節限定情報の掲載を確認）。一覧は東京會舘内の他レストランの' +
+      '告知も含むため、記事本文にプルニエの明記があるものを優先する。',
+  },
+  {
+    id: 'ginza-rangetsu',
+    name: '銀座らん月',
+    url: 'https://www.ginza-rangetsu.com/news/',
+    category: 'food',
+    tier: 'secondary',
+    language: 'ja',
+    sourceType: 'official_site',
+    reliability: 'high',
+    crawlFrequency: 'weekly',
+    enabled: true,
+    lastCheckedAt: null,
+    lastChangedAt: null,
+    notes:
+      'GOURMET（1947年創業・すき焼き/しゃぶしゃぶ）。公式サイトのお知らせ一覧' +
+      'https://www.ginza-rangetsu.com/news/ をWebFetchで実地確認（2026-11-17、' +
+      '「かに祭り2026」〈11月1日〜11月30日〉・11月の前菜・松阪肉最優秀賞受賞牛' +
+      '〈11月20日より〉等、現在進行中の季節限定情報の掲載を確認）。',
+  },
 ]
+

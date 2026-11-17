@@ -81,6 +81,10 @@ const STORE_PATTERNS: { re: RegExp; key: string; label: string }[] = [
   { re: /ライカ\s?ギャラリー|Leica Gallery/i, key: 'leica-ginza', label: 'ライカギャラリー銀座' },
   { re: /クリエイションギャラリー|ガーディアン・ガーデン/i, key: 'recruit-gallery-ginza', label: 'リクルートギャラリー（銀座）' },
   { re: /ggg|ギンザ・グラフィック/i, key: 'ggg-ginza', label: 'ギンザ・グラフィック・ギャラリー' },
+  // 2026-11-17追加（マロン指示：スイーツ以外のグルメ情報の収集対象追加）。
+  { re: /銀座ライオン|ビヤホールライオン|ginzalion\.jp/i, key: 'ginza-lion-7chome', label: 'ビヤホールライオン 銀座七丁目店' },
+  { re: /東京會舘|kaikan\.co\.jp|プルニエ/i, key: 'tokyo-kaikan-prunier', label: '東京會舘 レストラン プルニエ' },
+  { re: /銀座らん月|ginza-rangetsu\.com/i, key: 'ginza-rangetsu', label: '銀座らん月' },
 ]
 
 // SOURCE LEDGER の情報源名／URL ホスト → 「その情報源＝1施設」とみなせるもの。

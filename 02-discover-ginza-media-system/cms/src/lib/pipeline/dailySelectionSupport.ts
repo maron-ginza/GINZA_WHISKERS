@@ -27,6 +27,14 @@ export interface CoreDailyBucket {
  * この順に施設重複チェックを行うため、先に並ぶバケットほど施設を優先的に確保する）。
  * 旧FOOD_SWEETS（FOOD/CAFE/SWEETS/GIFT混在）はSWEETS_WAGASHI（SWEETS専用）と
  * GOURMET（FOOD/CAFE/GIFT）に分離した。
+ *
+ * 【2026-11-17追加（マロン指示：スイーツ以外のグルメ情報の収集対象追加）】
+ * 運用方針：毎日の公開候補3本のうち、SWEETS_WAGASHIは1本を維持する一方、
+ * GOURMETは「週2〜3本を目安」とし、ニュースがない日は無理に採用しない
+ * （本数を固定の毎日ノルマにはしない——他の3領域と同じ「不足時は無理に埋めない」
+ * 原則をGOURMETにも適用するだけで、本バケット構造・優先順位ロジック自体は
+ * 変更していない）。週あたりの実績集計は既存の categoryPublishHistory.ts
+ * （primaryCategory8='GOURMET'）で確認できる。
  */
 export const CORE_DAILY_BUCKETS: CoreDailyBucket[] = [
   { key: 'SWEETS_WAGASHI', label: 'スイーツ・和菓子', cats: ['SWEETS'] },
