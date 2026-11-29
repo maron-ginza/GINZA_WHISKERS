@@ -1462,6 +1462,17 @@ html[lang="ja"] .cg-nowrap-tail {
   color: var(--color-ink-muted);
 }
 
+/* 2026-11-29追加：EPISODE 05のようにnoteへ直接リンクする一覧項目のみ、
+   下線で識別できるようにする（他の非リンク項目は無変更）。 */
+.y400-episode-list a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.y400-episode-list a:hover {
+  color: var(--color-gold-light);
+}
+
 #edition.section {
   padding-top: 64px;
   padding-bottom: 56px;
