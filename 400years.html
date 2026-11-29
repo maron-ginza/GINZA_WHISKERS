@@ -152,17 +152,16 @@
       <p class="y400-episode-status">
         <span data-text-ja="全12話｜現在" data-text-en="12 Episodes Planned | ">全12話｜現在</span><span class="y400-episode-count" data-text-ja="4話公開中" data-text-en="4 Available Now">4話公開中</span><span data-text-ja="・順次公開予定" data-text-en=" | More Coming Soon">・順次公開予定</span>
       </p>
-      <!-- EPISODE 05：2026-11-29追加。専用のAI復元イメージ・本文セクション
-           （.y400-artwork）はまだ用意していないため、他の3話と異なりこの
-           一覧項目自体をnote記事への直接リンクにし、新しいタブで開く
-           （target="_blank" rel="noopener noreferrer"）。表示文言
-           「EPISODE 05｜1923–1924」は他の<li>と書式を揃え、記事名は
-           aria-labelでのみ明示した。 -->
+      <!-- EPISODE 05：2026-11-29追加。本文セクション（#work-1923、下記
+           「3-2. 作品03：1923–1924｜銀座」）を新設したため、一覧項目のリンク先を
+           noteへの直接リンクから同ページ内アンカー（#work-1923）へ変更した
+           （マロン指示）。表示文言「EPISODE 05｜1923–1924」は他の<li>と
+           書式を揃えている。 -->
       <ul class="y400-episode-list">
         <li>EPISODE 01｜1612</li>
         <li>EPISODE 03｜1872–1877</li>
         <li>EPISODE 04｜1882</li>
-        <li><a href="https://note.com/ginza_whiskers/n/naff19e414535" target="_blank" rel="noopener noreferrer" aria-label="EPISODE 05｜1923–1924「銀座に、復興の火が灯る。」をnoteで読む（新しいタブで開きます）">EPISODE 05｜1923–1924</a></li>
+        <li><a href="#work-1923" aria-label="EPISODE 05｜1923–1924の作品紹介へ移動">EPISODE 05｜1923–1924</a></li>
       </ul>
     </div>
   </section>
@@ -291,6 +290,58 @@
           <p class="y400-cta">
             <a class="btn btn-outline y400-cta-active"
                href="https://note.com/ginza_whiskers/n/n8c75596540bd" target="_blank" rel="noopener noreferrer"
+               data-text-ja="noteで物語を読む" data-text-en="Read the Story on note">noteで物語を読む</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-2. 作品03：1923–1924｜銀座。2026-11-29新規制作（マロン指示）。
+       挿絵は専用のAI復元イメージを別途用意しておらず、EPISODE 05のnote記事
+       （n/naff19e414535）の見出し画像（og:image／twitter:imageで取得、
+       assets.st-note.com、1280×670）をそのまま使用し、
+       images/400years/1923-jp.jpg として保存した。この画像にはnote記事側で
+       付与された日本語キャプション（GINZA 400 YEARS／EPISODE 05／
+       銀座に、復興の火が灯る。／1923–1924）が焼き込まれており、EP01・03・04の
+       ような日英別ファイルのAI復元イメージは用意していないため、
+       data-src-ja／data-src-enとも同一ファイルを指している。したがって
+       日英切替時、見出し・紹介文・alt・CTA文言は切り替わるが、画像内に
+       焼き込まれた日本語キャプション自体は言語によらず変わらない
+       （EP01・03・04との差異として明記）。英題「The Light of Revival
+       Returns to Ginza」はマロン指示のとおりnoteと同じ表記を採用。
+       構造はEP01・03・04と同じ .y400-artwork-grid（画像＋本文の2カラム）を
+       踏襲し、EP04が--reverse（本文→画像の視覚的変化）だったため、
+       交互のリズムとしてEP05は非reverseに戻した。 -->
+  <section id="work-1923" class="section y400-artwork">
+    <div class="container">
+      <div class="y400-artwork-grid">
+        <figure class="y400-media">
+          <img class="y400-media-img" id="img-1923" src="images/400years/1923-jp.jpg"
+               data-src-ja="images/400years/1923-jp.jpg" data-src-en="images/400years/1923-jp.jpg"
+               data-alt-ja="1923年から1924年、焼け跡から灯がともる銀座通り。瓦礫の残る建物と、明かりの戻った仮設の店が並ぶ夜を描いたAI復元イメージ。"
+               data-alt-en="AI-assisted reconstruction of Ginza-dori between 1923 and 1924 &mdash; ruined buildings behind rows of makeshift shops where the lights have begun to return at dusk."
+               alt="1923年から1924年、焼け跡から灯がともる銀座通り。瓦礫の残る建物と、明かりの戻った仮設の店が並ぶ夜を描いたAI復元イメージ。"
+               width="1280" height="670" loading="lazy">
+        </figure>
+        <div class="y400-artwork-body">
+          <p class="eyebrow">EPISODE 05</p>
+          <p class="y400-year">1923–1924</p>
+          <h2 class="y400-title" data-text-ja="銀座に、復興の火が灯る。"
+              data-text-en="The Light of Revival Returns to Ginza">銀座に、復興の火が灯る。</h2>
+          <p class="y400-place" data-text-ja="1923–1924｜銀座" data-text-en="1923–1924 | Ginza">1923–1924｜銀座</p>
+          <p class="y400-desc"
+             data-text-ja="関東大震災で街並みを失った銀座。焼け跡に仮設の店が開き、やがて銀座通りに街路灯が戻ります。1923年から1924年へ、銀座がもう一度歩き始めるまでをたどります。"
+             data-text-en="Ginza lost its streetscape to the Great Kanto Earthquake. Makeshift shops rose from the ashes, and in time the streetlights returned to Ginza-dori. This is the story of 1923 to 1924 &mdash; the months in which Ginza began to walk again.">
+            関東大震災で街並みを失った銀座。焼け跡に仮設の店が開き、やがて銀座通りに街路灯が戻ります。1923年から1924年へ、銀座がもう一度歩き始めるまでをたどります。
+          </p>
+          <p class="y400-disclaimer" data-text-ja="史料・史実をもとに構成したAI復元イメージです。"
+             data-text-en="An AI-assisted historical reconstruction based on archival references.">
+            史料・史実をもとに構成したAI復元イメージです。
+          </p>
+          <p class="y400-cta">
+            <a class="btn btn-outline y400-cta-active"
+               href="https://note.com/ginza_whiskers/n/naff19e414535" target="_blank" rel="noopener noreferrer"
                data-text-ja="noteで物語を読む" data-text-en="Read the Story on note">noteで物語を読む</a>
           </p>
         </div>
