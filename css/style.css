@@ -2116,6 +2116,61 @@ html[lang="ja"] .cg-nowrap-tail {
   transition: opacity 0.25s ease;
 }
 
+.hero-new-year:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+  text-align: center;
+  font-family: var(--font-serif);
+}
+
+.hero-new-year h2 {
+  margin: 0 0 4px;
+  color: var(--color-gold-light);
+  font-size: 1rem;
+}
+
+.hero-new-year p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.hero-new-year-knot {
+  display: inline-flex;
+  flex: none;
+}
+
+.hero-new-year-knot::before,
+.hero-new-year-knot::after {
+  content: "";
+  width: 18px;
+  height: 12px;
+  border: 3px double #b96055;
+  border-radius: 70% 65% 55% 65%;
+  transform: rotate(24deg);
+}
+
+.hero-new-year-knot::after {
+  margin-left: -5px;
+  border-color: var(--color-gold-light);
+  transform: rotate(-24deg);
+}
+
+@media (max-width: 720px) {
+  .hero-new-year:not([hidden]) {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.hero-topic[hidden] {
+  display: none;
+}
+
 .hero-topic:hover {
   opacity: 0.82;
 }

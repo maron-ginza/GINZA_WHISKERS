@@ -44,9 +44,16 @@ document.addEventListener("DOMContentLoaded", () => {
 // タイムゾーンのずれを避けるため、data-hide-after には常にオフセット付き
 // のISO日時（例：2026-10-30T00:00:00+09:00）を指定する。
 function initExpiringSections() {
-  document.querySelectorAll("[data-hide-after]").forEach((el) => {
+  const now = Date.now();
+  document.querySelectorAll("[data-show-from][data-hide-after]").forEach((el) => {
+    const start = Date.parse(el.dataset.showFrom);
+    const end = Date.parse(el.dataset.hideAfter);
+    el.hidden = !(start <= now && now < end);
+  });
+
+  document.querySelectorAll("[data-hide-after]:not([data-show-from])").forEach((el) => {
     const cutoff = new Date(el.dataset.hideAfter);
-    if (!Number.isNaN(cutoff.getTime()) && Date.now() >= cutoff.getTime()) {
+    if (!Number.isNaN(cutoff.getTime()) && now >= cutoff.getTime()) {
       el.hidden = true;
     }
   });
