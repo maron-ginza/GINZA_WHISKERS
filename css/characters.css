@@ -1,0 +1,382 @@
+/* ==========================================================
+   maron-coron.html 専用スタイル（2026-12-06新規）
+   既存 .section / .container / .eyebrow / .lead / .btn / .btn-outline /
+   :root / .y400-lang-toggle・.y400-lang-btn・.y400-page-lang-toggle を
+   継承し、このファイルでは .mc- 接頭辞のセレクタのみを追加する。
+   既存ファイル（style.css）は一切変更していない。
+   ========================================================== */
+
+.mc-hero {
+  padding: clamp(56px, 10vh, 96px) 0 clamp(32px, 6vh, 56px);
+  text-align: center;
+}
+
+.mc-hero-inner {
+  max-width: 720px;
+}
+
+.mc-title {
+  font-family: "Cormorant Garamond", var(--font-serif), serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+  margin: 0.3em 0 0.2em;
+}
+
+.mc-tagline {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  color: var(--color-ink-muted);
+  margin: 0 0 24px;
+}
+
+.y400-page-lang-toggle.mc-lang-toggle {
+  margin: 0 auto 32px;
+}
+
+.mc-hero-visual {
+  margin: 0 auto;
+  max-width: 460px;
+}
+
+.mc-hero-visual img {
+  width: 100%;
+  height: auto;
+}
+
+/* 2.マロンのプロフィール／3.コロンのプロフィール：画像＋本文の2カラム。
+   共通の背景透過画像（maron-coron.webp）を object-position で左右に
+   寄せてクロップすることで、個別の切り出し画像が未提供の現時点でも
+   それぞれのキャラクターを中心に見せている。個別画像が用意でき次第、
+   .mc-profile-visual img の src を差し替えるだけでよい。
+   2026-12-06再修正：以前は .mc-profile-body（画像の隣の列をまとめる
+   ラッパーdiv）＋ display:contents ＋ order でスマホ版の並び順を
+   制御していたが、実機（Safari）で縦一列化が反映されない不具合が
+   発生した。display:contents は要素によってレンダリングエンジン間で
+   挙動差が出やすいため、HTML側でラッパーdivを廃止し（.eyebrow・h2・
+   .mc-sheet・.mc-message を .mc-profile-visual と並ぶ直接の子要素に
+   フラット化）、CSS Grid の grid-template-areas のみで配置を制御する
+   方式に変更した。grid-template-areas はdisplay:contentsのような
+   エンジン依存の不具合が知られておらず、より確実に動作する。 */
+.mc-profile-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    "visual eyebrow"
+    "visual name"
+    "visual sheet"
+    "visual message";
+  column-gap: clamp(24px, 5vw, 56px);
+  row-gap: 0;
+  align-items: center;
+}
+
+.mc-profile--reverse .mc-profile-inner {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-areas:
+    "eyebrow visual"
+    "name visual"
+    "sheet visual"
+    "message visual";
+}
+
+/* 2026-12-06更新：マロン／コロンそれぞれの単独画像（背景透過、縦横比が
+   互いに異なる）に差し替え。以前の「合成画像をobject-position で左右に
+   クロップ」という手法は使わず、両者とも同じ高さ（height）のボックスに
+   object-fit:contain で収めることで、縦横比を保ったまま表示サイズの
+   バランスを揃えている。align-items:flex-end で足元を同じ基準線に揃える。 */
+.mc-profile-inner > .mc-profile-visual {
+  grid-area: visual;
+  position: relative;
+  height: clamp(260px, 42vw, 420px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.mc-profile-inner > .mc-profile-visual img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.mc-profile-inner > .eyebrow {
+  grid-area: eyebrow;
+}
+
+.mc-profile-inner > h2 {
+  grid-area: name;
+  font-family: "Cormorant Garamond", var(--font-serif), serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  margin: 0.3em 0 0.5em;
+}
+
+.mc-profile-inner > .mc-sheet {
+  grid-area: sheet;
+}
+
+.mc-profile-inner > .mc-message {
+  grid-area: message;
+}
+
+.mc-coming-soon {
+  color: var(--color-ink-muted);
+  font-style: italic;
+}
+
+/* 2026-12-06追加・2026-12-06視認性改善・2026-12-06書体改善：
+   PROFILE SHEET（履歴書風の項目一覧）。MESSAGE（自己紹介文）とは別ブロック
+   とし、配色を変えて視覚的に区別する。ページ全体の黒背景は維持しつつ、
+   この2ブロックのみ内側に明るい背景／チャコール背景を敷いて可読性を
+   確保している（承認済みレイアウト・画像・本文は変更していない）。
+   書体は日本語をNoto Sans JP、英語をNoto Sansとし、:lang(en) で切替える
+   （main.jsのlang-toggleがdocument.documentElement.langを同期するため
+   有効に機能する）。body既定のfont-weight:300のままでは濃い文字色でも
+   視覚的に薄く見えるため、この2ブロック内の要素にはfont-weightを明示
+   指定し、opacityも1を明示して継承・上書きの余地をなくしている。 */
+.mc-sheet,
+.mc-message {
+  font-family: "Noto Sans JP", "Noto Sans", -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+:lang(en) .mc-sheet,
+:lang(en) .mc-message {
+  font-family: "Noto Sans", "Noto Sans JP", -apple-system, sans-serif;
+}
+
+.mc-sheet {
+  margin: 20px 0 28px;
+  padding: 20px 22px;
+  border: 1px solid #c9bda5;
+  background: #f0e9da;
+}
+
+.mc-sheet-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #222222;
+  opacity: 1;
+  margin: 0 0 14px;
+}
+
+/* .mc-message p（直後で定義、本文の既定色）より詳細度を上げるため
+   .mc-message と二重クラスで指定する（単一クラスだと .mc-message p の
+   方が詳細度で勝ち、上書きされてしまうため）。 */
+.mc-message .mc-message-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e8cd94;
+  opacity: 1;
+  margin: 0 0 14px;
+}
+
+.mc-sheet-list {
+  margin: 0;
+}
+
+.mc-sheet-row {
+  display: grid;
+  grid-template-columns: minmax(84px, 34%) 1fr;
+  gap: 10px 16px;
+  padding: 10px 0;
+  border-top: 1px solid #c9bda5;
+}
+
+.mc-sheet-row:first-child {
+  border-top: none;
+}
+
+.mc-sheet-row dt {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #222222;
+  opacity: 1;
+}
+
+.mc-sheet-row dd {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #222222;
+  opacity: 1;
+}
+
+/* MESSAGE：自己紹介文。左のゴールドの縦線は維持しつつ、明るめのチャコール
+   グレーの背景＋白文字で、黒背景への埋没を防ぐ。 */
+.mc-message {
+  padding: 22px 24px;
+  border-left: 3px solid var(--color-gold);
+  background: #303238;
+}
+
+/* 同じ理由（.mc-message p との詳細度競合）で二重クラス指定にしている。 */
+.mc-message .mc-message-lead {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.8;
+  color: #ffffff;
+  opacity: 1;
+  margin: 0 0 14px;
+}
+
+.mc-message p {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #ffffff;
+  opacity: 1;
+}
+
+.mc-message p:last-child {
+  margin-bottom: 0;
+}
+
+/* 2026-12-06再修正：スマートフォン版レスポンシブ修正。
+   マロン・コロンどちらも「①PROFILE見出し→②キャラクター名→
+   ③キャラクター画像（中央・幅200px）→④PROFILE SHEET→⑤MESSAGE」の
+   縦一列に統一する。grid-template-areas を1列・5行に差し替えるだけで
+   並び順が決まるため、order や display:contents は使用していない
+   （エンジン依存の不具合を避けるため）。.mc-profile--reverse（PC版の
+   左右交互配置）側もこのブロックで同じ1列レイアウトに上書きされるが、
+   ブレークポイントより広い画面のPC版レイアウトはこのメディアクエリの
+   外にあるため無関係。レイアウトを確定させる grid-template-columns／
+   grid-template-areas／画像幅・中央配置には !important を付与し、
+   詳細度や読み込み順序に関わらずこのメディアクエリ内で必ず縦一列に
+   なるよう固定している。
+   2026-12-06再修正：診断パネルにより、Safari側で window.innerWidth が
+   実際のデバイス幅（390px）の約2倍（780px）として計測される事象を
+   確認した。これはページ側のCSSではなく、Safari側のビューポート計測
+   （Responsive Design Modeの密度／ズーム設定、または実機のビューポート
+   解釈）に起因する可能性が高く、スタイルシートの修正では直接の制御が
+   できない。安全策として、ブレークポイントを767pxから900pxに引き上げ、
+   この種の計測ズレが生じても縦一列レイアウトが確実に適用されるようにした
+   （代わりにiPad縦向きなど768〜900px幅の端末もこの縦一列レイアウトの
+   対象になる）。 */
+@media (max-width: 900px) {
+  .mc-profile-inner,
+  .mc-profile--reverse .mc-profile-inner {
+    grid-template-columns: 1fr !important;
+    grid-template-areas:
+      "eyebrow"
+      "name"
+      "visual"
+      "sheet"
+      "message" !important;
+    row-gap: 16px !important;
+    column-gap: 0 !important;
+  }
+
+  .mc-profile-inner > .mc-profile-visual {
+    width: 200px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    display: block !important;
+    justify-self: center !important;
+  }
+
+  .mc-profile-inner > .mc-profile-visual img {
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+  }
+
+  .mc-sheet {
+    width: 100% !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .mc-sheet-row {
+    grid-template-columns: minmax(76px, 38%) 1fr;
+    padding: 9px 0;
+  }
+
+  .mc-message {
+    width: 100% !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* 5. MOVIE THEATER：16:9サムネイル＋再生アイコン。data-video-src が
+   空の間はクリックしても何も起きず「近日公開」バッジのみ表示する
+   （自動再生は行わない／動画URLが決まり次第 data-video-src を設定すれば
+   ページ下部のスクリプトがタップ時にiframeへ差し替える）。 */
+.mc-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 720px;
+  margin: 24px auto 0;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+  cursor: default;
+}
+
+.mc-video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+.mc-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+  font-size: 1.1rem;
+  background: rgba(11, 11, 12, 0.5);
+}
+
+.mc-video-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 12px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--color-gold-light);
+  border: 1px solid var(--color-border);
+  background: rgba(11, 11, 12, 0.6);
+}
+
+/* 6. LINE STICKERS：プレビュー＋LINE STOREバッジ。data-store-url が
+   空の間はバッジのまま（リンク化しない）。 */
+.mc-sticker-preview {
+  position: relative;
+  max-width: 420px;
+  margin: 24px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.mc-sticker-preview img {
+  width: 100%;
+  height: auto;
+  opacity: 0.55;
+}
+
+/* 7. TOPへ戻る */
+.mc-back-section {
+  text-align: center;
+}

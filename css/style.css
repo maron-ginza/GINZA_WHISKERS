@@ -1255,9 +1255,116 @@ html[lang="ja"] .cg-nowrap-tail {
   object-position: 50% 50%;
 }
 
+/* 2026-12-06追加→12-06フィードバック反映：公式キャラクター Maron & Coron。
+   既存の .hero-visual（光の帯の挿絵、position:relative／overflow:hidden）
+   へ背景透過画像を重ね、画像とキャプション（Maron & Coron／ふたりの物語へ）
+   をまとめて1つのリンクにし、専用LP（maron-coron.html）へ遷移する。
+   画像サイズ自体（.hero-character-img の clamp）はPC・スマホとも初回実装
+   から変更していない（「大きさは現状維持／現状を基準とする」指示）。
+   PC（721px以上）ではキャラクターの左側に「Maron & Coron」（ゴールドの
+   筆記体フォント Parisienne）＋「ふたりの物語へ」を表示するため、
+   flex-direction を row-reverse にしてDOM順（画像→キャプション）を保った
+   まま見た目だけ入れ替えている。キャプションには半透明の暗い背景パネルを
+   敷き、背景の金色の光の帯と文字色（ゴールド）が重なっても視認性を
+   確保できるようにした。
+   スマートフォン（720px以下）は縦積み（画像→キャプション）のまま、
+   bottom を 5%→1% に下げ、足元が画像下部の路面に接するようにした
+   （水平位置・サイズは変更していないため、時計塔・光の帯は隠さない）。
+   セレクタの詳細度は「.hero-visual img」（0,1,1）より高くする必要がある
+   ため、「.hero-character .hero-character-img」（0,2,0）の形で上書き
+   している。 */
+.hero-character {
+  position: absolute;
+  right: 3%;
+  bottom: 5%;
+  z-index: 2;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: clamp(8px, 1.6vw, 20px);
+}
+
+.hero-character .hero-character-img {
+  width: clamp(92px, 20vw, 210px);
+  height: auto;
+  object-fit: contain;
+  flex: none;
+}
+
+/* 2026-12-06再修正：「Maron & Coron」がイルミネーション（背景の光の帯）に
+   紛れて読みにくいとの指摘を受け、名前と「ふたりの自己紹介」を1枚の
+   黒半透明パネル（不透明度80%）にまとめて背景を一体化した。ゴールドの
+   枠線は設けず、パネルはテキスト幅に沿って最小限のサイズに収めている
+   （必要以上に背景面積を広げない）。キャラクター本体（.hero-character /
+   .hero-character-img）の位置・サイズはここでは変更していない。 */
+.hero-character-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.hero-character:hover .hero-character-caption,
+.hero-character:focus-visible .hero-character-caption {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.hero-character-name {
+  font-family: "Parisienne", "Cormorant Garamond", var(--font-serif), serif;
+  font-size: clamp(1rem, 2.6vw, 1.6rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--color-gold-light);
+  white-space: nowrap;
+}
+
+.hero-character-cta {
+  font-family: var(--font-serif);
+  font-size: clamp(0.68rem, 1.3vw, 0.8rem);
+  letter-spacing: 0.05em;
+  color: var(--color-gold-light);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  /* 2026-12-06再修正：スマホ版のみの調整（PC版のrow-reverse／
+     align-items:flex-endはそのまま継承し、PC版の見た目は一切変更しない）。
+     ・bottomをマイナス値にして、透過PNG内のごくわずかな下側余白
+       （実測約1.5%）ごと画像をhero-visualの下端（＝写真内の路面）まで
+       沈め、.hero-visualのoverflow:hiddenでその余白分だけを切り落とす
+       ことで、足元が路面に接して見えるようにしている。
+     ・「Maron & Coron」はキャラクターの左側に配置（PC版と同じ構成）。
+       横幅が狭いぶんフォントサイズのみ縮小。 */
+  .hero-character {
+    bottom: -1.5%;
+  }
+
+  .hero-character-caption {
+    gap: 3px;
+    padding: 7px 10px;
+  }
+
+  .hero-character-name {
+    font-size: clamp(0.72rem, 4vw, 0.95rem);
+  }
+
+  .hero-character-cta {
+    font-size: clamp(0.58rem, 2.6vw, 0.7rem);
+  }
+}
+
 /* 画像直下の黒帯（2026-09-24追加）：幅は .hero-visual と同一（同じ
    .hero-frame 内で width:100%）、高さは約50px固定。中央にEXPLOREを
-   控えめに配置する。 */
+   配置する。
+   2026-12-06：Maron & Coronへの導線（副導線）を追加したことに伴い、
+   主導線であるEXPLOREの文字・矢印の存在感をわずかに強めた
+   （font-size 0.7rem→0.78rem、文字色 ink-muted→ink、font-weight 500、
+   矢印 0.85rem→1.05rem）。高さ・背景・border-top・クリック先（#concept
+   へのスムーズスクロール）は変更していない。 */
 .hero-bar {
   display: flex;
   align-items: center;
@@ -1268,9 +1375,10 @@ html[lang="ja"] .cg-nowrap-tail {
   border-top: 1px solid var(--color-border);
   background: var(--color-bg);
   font-family: var(--font-serif);
-  font-size: 0.7rem;
+  font-weight: 500;
+  font-size: 0.78rem;
   letter-spacing: 0.22em;
-  color: var(--color-ink-muted);
+  color: var(--color-ink);
   transition: color 0.25s ease;
 }
 
@@ -1279,7 +1387,7 @@ html[lang="ja"] .cg-nowrap-tail {
 }
 
 .hero-scroll-arrow {
-  font-size: 0.85rem;
+  font-size: 1.05rem;
 }
 
 /* スマートフォン（720px以下）：見出し・副題が写真の暗い空の中では
