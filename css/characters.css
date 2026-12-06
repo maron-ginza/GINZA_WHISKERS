@@ -310,70 +310,198 @@
   }
 }
 
-/* 5. MOVIE THEATER：16:9サムネイル＋再生アイコン。data-video-src が
-   空の間はクリックしても何も起きず「近日公開」バッジのみ表示する
-   （自動再生は行わない／動画URLが決まり次第 data-video-src を設定すれば
-   ページ下部のスクリプトがタップ時にiframeへ差し替える）。 */
-.mc-video {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  max-width: 720px;
-  margin: 24px auto 0;
-  overflow: hidden;
-  background: var(--color-bg-alt);
-  cursor: default;
+/* 5. MOVIE THEATER：2作品を16:9サムネイル＋再生ボタンのカードで表示する
+   （2026-12-06実装）。PC（901px以上）は.mc-film-gridを2カラムで横並び、
+   スマホ（900px以下、下の@media参照）は1カラムで縦一列にする。
+   タップすると.mc-film-playerの中身を<video>に差し替えて再生する方式
+   （JS側はmaron-coron.html内のページ専用scriptを参照）。.mc-filmを
+   1ブロック複製するだけで今後の作品追加に対応できる。映画館を
+   イメージし、黒背景＋ゴールドの縁取り・再生ボタンで統一している。 */
+.mc-film-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(20px, 3vw, 32px);
+  margin-top: 24px;
 }
 
-.mc-video-thumb {
+.mc-film {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+}
+
+.mc-film-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+
+.mc-film-poster {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.55;
+  opacity: 0.75;
+  cursor: pointer;
 }
 
-.mc-video-play {
+.mc-film-play {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 64px;
   height: 64px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-gold);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-ink);
-  font-size: 1.1rem;
-  background: rgba(11, 11, 12, 0.5);
+  color: var(--color-gold-light);
+  font-size: 1.2rem;
+  background: rgba(11, 11, 12, 0.55);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
 
-.mc-video-badge {
+.mc-film-play:hover,
+.mc-film-play:focus-visible {
+  background: rgba(11, 11, 12, 0.78);
+  border-color: var(--color-gold-light);
+}
+
+.mc-film-duration {
   position: absolute;
   right: 12px;
   bottom: 12px;
-  padding: 4px 12px;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
   color: var(--color-gold-light);
   border: 1px solid var(--color-border);
-  background: rgba(11, 11, 12, 0.6);
+  background: rgba(11, 11, 12, 0.7);
+  pointer-events: none;
 }
 
-/* 6. LINE STICKERS：プレビュー＋LINE STOREバッジ。data-store-url が
-   空の間はバッジのまま（リンク化しない）。 */
-.mc-sticker-preview {
-  position: relative;
-  max-width: 420px;
-  margin: 24px auto 0;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-}
-
-.mc-sticker-preview img {
+.mc-film-video {
+  display: block;
   width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.mc-film-caption {
+  padding: 16px 18px;
+}
+
+.mc-film-eyebrow {
+  font-family: var(--font-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--color-gold);
+  margin: 0 0 6px;
+}
+
+.mc-film-title {
+  font-family: "Cormorant Garamond", var(--font-serif), serif;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 500;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+/* スマホ（900px以下）：.mc-film-grid を2カラム→1カラムに切り替える。
+   この上書きルールは .mc-film-grid の基本定義（2カラム指定）より
+   必ず後ろに置く必要がある。詳細度が同じ場合、CSSは記述順で後の
+   ルールが勝つため、先に置くと（以前の実装時の不具合のように）
+   @media の外側にある無条件の基本ルールに上書きされてしまう。 */
+@media (max-width: 900px) {
+  .mc-film-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 6. LINE STICKERS：マロン・コロンの日本語版／英語版スタンプをカードで
+   掲載する（2026-12-06実装）。PC（901px以上）は.mc-sticker-gridを
+   2列×2段、スマホ（900px以下、下の@media参照）は1列×4段にする。
+   価格は固定表示しない方針のため、カード内には商品名・言語・種類数・
+   LINE STOREへのリンクのみを置く。 */
+.mc-sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(20px, 3vw, 32px);
+  margin-top: 24px;
+}
+
+.mc-sticker-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.mc-sticker-img {
+  flex: 0 0 auto;
+  width: 120px;
   height: auto;
-  opacity: 0.55;
+  object-fit: contain;
+}
+
+.mc-sticker-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mc-sticker-name {
+  font-family: "Cormorant Garamond", var(--font-serif), serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  margin: 0 0 2px;
+}
+
+.mc-sticker-lang {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--color-gold-light);
+  margin: 0 0 2px;
+}
+
+.mc-sticker-count {
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+  margin: 0 0 12px;
+}
+
+.mc-sticker-btn {
+  display: inline-block;
+  padding: 8px 20px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.mc-sticker-all {
+  margin-top: clamp(28px, 4vw, 40px);
+  text-align: center;
+}
+
+/* スマホ（900px以下）：.mc-sticker-grid を2列→1列に切り替える。
+   この上書きルールは .mc-sticker-grid の基本定義（2列指定）より
+   必ず後ろに置く必要がある。詳細度が同じ場合、CSSは記述順で後の
+   ルールが勝つため、先に置くと無条件の基本ルールに上書きされて
+   しまう（.mc-film-gridで実際に発生した不具合と同じ原因のため、
+   同じ対策を踏襲している）。 */
+@media (max-width: 900px) {
+  .mc-sticker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-sticker-img {
+    width: 100px;
+  }
 }
 
 /* 7. TOPへ戻る */

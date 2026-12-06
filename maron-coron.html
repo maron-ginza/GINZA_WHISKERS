@@ -242,31 +242,114 @@
     </div>
   </section>
 
-  <!-- 5. MOVIE THEATER：動画URL未確定のため捏造せず「近日公開」のみ表示。
-       data-video-src に本番の埋め込みURL（YouTube等）を設定すると、
-       ページ下部のスクリプトがタップ時にiframeへ差し替える（自動再生なし）。 -->
+  <!-- 5. MOVIE THEATER：2026-12-06、実写（生成）動画2本を実装
+       （~/Downloads/Maron&Coron_銀ブラ.mp4 / Maron&Coron_銀座スイング.mp4
+       提供分。音質・画質を維持しつつH.264/CRFで軽量化し、
+       videos/配下へ半角英数字のファイル名で格納：
+       maron-coron-ginbura.mp4（約17.1MB）／
+       maron-coron-ginza-swing.mp4（約17.6MB）。サムネイルは各動画から
+       動画内の見せ場となるフレームを選んで抽出した静止画
+       （960px幅・16:9）。
+       タップで.mc-film-playerの中身を<video>（controls・preload="none"・
+       autoplay属性なし）に差し替えて再生する方式とし、ページ読み込み時の
+       自動再生・事前読み込みは行わない（タップ後の再生開始はユーザー操作
+       由来のため音声ありで再生される／全画面はvideoの標準コントロールから
+       利用可能）。.mc-film を1ブロック複製するだけで今後の作品追加に
+       対応できる構造にしている。 -->
   <section id="movie" class="section mc-movie-section">
     <div class="container">
       <p class="eyebrow" data-text-ja="MOVIE THEATER" data-text-en="MOVIE THEATER">MOVIE THEATER</p>
       <h2 data-text-ja="ふたりのムービー" data-text-en="Maron &amp; Coron Movie">ふたりのムービー</h2>
-      <div class="mc-video" data-video-src="">
-        <img class="mc-video-thumb" src="images/characters/maron-coron.webp" width="900" height="616" alt="" loading="lazy">
-        <span class="mc-video-play" aria-hidden="true">&#9654;</span>
-        <span class="mc-video-badge" data-text-ja="近日公開" data-text-en="Coming soon">近日公開</span>
+      <div class="mc-film-grid">
+
+        <article class="mc-film" data-video-src="videos/maron-coron-ginbura.mp4">
+          <div class="mc-film-player">
+            <img class="mc-film-poster" src="videos/maron-coron-ginbura-thumb.jpg" width="960" height="536" alt="" loading="lazy">
+            <button type="button" class="mc-film-play" aria-label="再生 / Play">
+              <span aria-hidden="true">&#9654;</span>
+            </button>
+            <span class="mc-film-duration">1:54</span>
+          </div>
+          <div class="mc-film-caption">
+            <p class="mc-film-eyebrow">FILM 01</p>
+            <h3 class="mc-film-title" data-text-ja="銀ブラ、マロン＆コロン" data-text-en="A Ginza Stroll with Maron &amp; Coron">銀ブラ、マロン＆コロン</h3>
+          </div>
+        </article>
+
+        <article class="mc-film" data-video-src="videos/maron-coron-ginza-swing.mp4">
+          <div class="mc-film-player">
+            <img class="mc-film-poster" src="videos/maron-coron-ginza-swing-thumb.jpg" width="960" height="540" alt="" loading="lazy">
+            <button type="button" class="mc-film-play" aria-label="再生 / Play">
+              <span aria-hidden="true">&#9654;</span>
+            </button>
+            <span class="mc-film-duration">2:02</span>
+          </div>
+          <div class="mc-film-caption">
+            <p class="mc-film-eyebrow">FILM 02</p>
+            <h3 class="mc-film-title" data-text-ja="銀座スイング ～Ginza Swing～" data-text-en="Ginza Swing">銀座スイング ～Ginza Swing～</h3>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
 
-  <!-- 6. LINE STICKERS：プレビュー画像・LINE STORE URLとも未確定のため
-       捏造せず「近日公開」のみ表示。data-store-url に本番URLを設定すると
-       ページ下部のスクリプトがバッジをLINE STOREへの実リンクに差し替える。 -->
+  <!-- 6. LINE STICKERS：マロン・コロンそれぞれの日本語版／英語版スタンプ
+       （全16種類）をLINE STOREへの実リンク付きで掲載（2026-12-06実装）。
+       画像はLINE Creators Market申請時のmain.png（各240×240、
+       ~/Downloads/配下の申請素材一式）をそのまま使用。
+       .mc-sticker-cardを複製するだけで今後の作品追加に対応できる。 -->
   <section id="line-stickers" class="section mc-stickers-section">
     <div class="container">
       <p class="eyebrow" data-text-ja="LINE STICKERS" data-text-en="LINE STICKERS">LINE STICKERS</p>
-      <h2 data-text-ja="LINEスタンプ" data-text-en="LINE Stickers">LINEスタンプ</h2>
-      <div class="mc-sticker-preview" data-store-url="">
-        <img src="images/characters/maron-coron.webp" width="900" height="616" alt="" loading="lazy">
-        <span class="mc-video-badge" data-text-ja="近日公開" data-text-en="Coming soon">近日公開</span>
+      <h2 data-text-ja="毎日の会話に、銀座をひとつ。" data-text-en="A touch of Ginza in everyday conversation.">毎日の会話に、銀座をひとつ。</h2>
+
+      <div class="mc-sticker-grid">
+
+        <article class="mc-sticker-card">
+          <img class="mc-sticker-img" src="images/characters/line-sticker-maron-ja.png" width="240" height="240" alt="マロン LINEスタンプ 日本語版" loading="lazy">
+          <div class="mc-sticker-body">
+            <p class="mc-sticker-name">マロン</p>
+            <p class="mc-sticker-lang" data-text-ja="日本語版" data-text-en="Japanese version">日本語版</p>
+            <p class="mc-sticker-count" data-text-ja="全16種類" data-text-en="16 stickers">全16種類</p>
+            <a class="btn btn-outline mc-sticker-btn" href="https://line.me/S/sticker/36837665" target="_blank" rel="noopener noreferrer" data-text-ja="LINE STOREで見る" data-text-en="View on LINE STORE">LINE STOREで見る</a>
+          </div>
+        </article>
+
+        <article class="mc-sticker-card">
+          <img class="mc-sticker-img" src="images/characters/line-sticker-maron-en.png" width="240" height="240" alt="Maron LINE stickers English version" loading="lazy">
+          <div class="mc-sticker-body">
+            <p class="mc-sticker-name">Maron</p>
+            <p class="mc-sticker-lang" data-text-ja="英語版" data-text-en="English version">英語版</p>
+            <p class="mc-sticker-count" data-text-ja="全16種類" data-text-en="16 stickers">全16種類</p>
+            <a class="btn btn-outline mc-sticker-btn" href="https://line.me/S/sticker/36838026" target="_blank" rel="noopener noreferrer" data-text-ja="LINE STOREで見る" data-text-en="View on LINE STORE">LINE STOREで見る</a>
+          </div>
+        </article>
+
+        <article class="mc-sticker-card">
+          <img class="mc-sticker-img" src="images/characters/line-sticker-coron-ja.png" width="240" height="240" alt="コロン LINEスタンプ 日本語版" loading="lazy">
+          <div class="mc-sticker-body">
+            <p class="mc-sticker-name">コロン</p>
+            <p class="mc-sticker-lang" data-text-ja="日本語版" data-text-en="Japanese version">日本語版</p>
+            <p class="mc-sticker-count" data-text-ja="全16種類" data-text-en="16 stickers">全16種類</p>
+            <a class="btn btn-outline mc-sticker-btn" href="https://line.me/S/sticker/36962727" target="_blank" rel="noopener noreferrer" data-text-ja="LINE STOREで見る" data-text-en="View on LINE STORE">LINE STOREで見る</a>
+          </div>
+        </article>
+
+        <article class="mc-sticker-card">
+          <img class="mc-sticker-img" src="images/characters/line-sticker-coron-en.png" width="240" height="240" alt="Coron LINE stickers English version" loading="lazy">
+          <div class="mc-sticker-body">
+            <p class="mc-sticker-name">Coron</p>
+            <p class="mc-sticker-lang" data-text-ja="英語版" data-text-en="English version">英語版</p>
+            <p class="mc-sticker-count" data-text-ja="全16種類" data-text-en="16 stickers">全16種類</p>
+            <a class="btn btn-outline mc-sticker-btn" href="https://line.me/S/sticker/37611664" target="_blank" rel="noopener noreferrer" data-text-ja="LINE STOREで見る" data-text-en="View on LINE STORE">LINE STOREで見る</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="mc-sticker-all">
+        <a class="btn mc-sticker-all-btn" href="https://line.me/S/shop/sticker/author/6685047" target="_blank" rel="noopener noreferrer" data-text-ja="すべてのスタンプを見る 〉" data-text-en="See all stickers 〉">すべてのスタンプを見る 〉</a>
       </div>
     </div>
   </section>
@@ -290,31 +373,31 @@
 
 <script src="js/main.js"></script>
 <!-- 2026-12-06：このページ専用の最小限のスクリプト（main.js本体は無変更）。
-     MOVIE THEATER・LINE STICKERSとも、本番URLが未設定の間は何もしない。 -->
+     MOVIE THEATERのタップ再生のみを扱う。LINE STICKERSは全リンクが
+     確定済みのため、このスクリプトでの動的書き換えは不要。 -->
 <script>
 (function () {
-  var video = document.querySelector(".mc-video");
-  if (video && video.dataset.videoSrc) {
-    video.style.cursor = "pointer";
-    video.addEventListener("click", function () {
-      var src = video.dataset.videoSrc;
-      video.innerHTML = '<iframe src="' + src + '" width="100%" height="100%" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    });
-  }
-
-  var stickers = document.querySelector(".mc-sticker-preview");
-  if (stickers && stickers.dataset.storeUrl) {
-    var badge = stickers.querySelector(".mc-video-badge");
-    if (badge) {
-      var link = document.createElement("a");
-      link.href = stickers.dataset.storeUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = badge.textContent;
-      link.className = badge.className;
-      badge.replaceWith(link);
+  document.querySelectorAll(".mc-film").forEach(function (film) {
+    var src = film.dataset.videoSrc;
+    var player = film.querySelector(".mc-film-player");
+    if (!src || !player) return;
+    function play() {
+      var video = document.createElement("video");
+      video.src = src;
+      video.controls = true;
+      video.preload = "none";
+      video.className = "mc-film-video";
+      player.innerHTML = "";
+      player.appendChild(video);
+      video.play().catch(function () {
+        /* 一部ブラウザでは自動再生がブロックされる場合があるが、
+           これはユーザーのタップ操作に基づく再生開始のため、
+           その場合は標準コントロールから再生できる。 */
+      });
     }
-  }
+    player.querySelector(".mc-film-poster").addEventListener("click", play);
+    player.querySelector(".mc-film-play").addEventListener("click", play);
+  });
 })();
 </script>
 </body>
