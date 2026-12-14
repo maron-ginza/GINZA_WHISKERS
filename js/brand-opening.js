@@ -1,29 +1,32 @@
-// index.html（母艦TOP）専用：ブランドオープニング演出（2026-12-14実装）。
+// index.html（母艦TOP）専用：ブランドオープニング演出（2026-12-14実装、
+// 2026-12-14 3段階構成に修正、2026-12-14 表示条件を変更）。
 // index.html内で <div id="brand-opening" hidden> の直後に、async/deferなしの
 // 同期スクリプトとして読み込む。こうすることで、パーサーがこのタグで
 // 一時停止してから<header>以降を解釈するため、「現行TOPが一瞬見えてから
 // オーバーレイが被る」ちらつきを防げる。
 //
-// #brand-openingはHTML側で最初からhidden属性を持っているため、
-// 以下のいずれかに該当する場合は何もせず関数を抜け、hidden状態のまま
-// （＝演出なしで即座に現行TOPが表示される）にする。
-// - このセッション内でTOPに既にアクセス済み（sessionStorage）
-// - OS/ブラウザのアニメーション抑制設定（prefers-reduced-motion: reduce）
-// JavaScriptが無効な環境でもhidden属性はそのまま残るため、同様に
-// 演出なしで現行TOPが表示される（安全側のデフォルト）。
+// 表示条件（2026-12-14変更）：sessionStorageによる「セッション内初回のみ」
+// の制限は廃止し、母艦TOPへのアクセス・再読み込みのたびに毎回表示する。
+// OS/ブラウザの「視差効果を減らす」設定（prefers-reduced-motion: reduce）
+// が有効な場合は、光の演出・フェードを省略し、静止ロゴを短時間表示した後に
+// 現行TOPへ切り替える。
+// #brand-openingはHTML側で最初からhidden属性を持っているため、ロゴ要素が
+// 無い等の異常系、および画像読み込み失敗時は、以下の処理に入らず即座に
+// 現行TOPを表示する。JavaScriptが無効な環境でもhidden属性はそのまま残る
+// ため、同様に演出なしで現行TOPが表示される（安全側のデフォルト）。
 (function () {
   "use strict";
 
   var overlay = document.getElementById("brand-opening");
   if (!overlay) return;
 
-  var STORAGE_KEY = "gw-opening-shown";
-  // STEP01（フェードイン0.3秒＋保持1.4秒＝表示1.7秒、仕様の目安1.5〜2秒に収まる）
-  // → STEP02（光の演出とともに0.5秒でフェードアウト）→ 合計2.2秒
-  // （仕様の目安2〜2.5秒に収まる）。
+  // 通常時：STEP01（フェードイン0.3秒＋保持1.4秒＝表示1.7秒）
+  // → STEP02（光の演出とともに0.5秒でフェードアウト）→ 合計2.2秒。
   var FADE_IN_MS = 300;
   var HOLD_MS = 1400;
   var FADE_OUT_MS = 500;
+  // 視差効果を減らす設定時：光・フェードは行わず、静止ロゴを短時間表示する。
+  var REDUCED_MOTION_HOLD_MS = 1000;
 
   var reduceMotion = false;
   try {
@@ -33,23 +36,8 @@
     reduceMotion = false;
   }
 
-  var alreadyShown = false;
-  try {
-    alreadyShown = sessionStorage.getItem(STORAGE_KEY) === "1";
-  } catch (e) {
-    alreadyShown = false; // 保存先が使えない場合でも、致命的な問題にはしない
-  }
-
-  if (reduceMotion || alreadyShown) return;
-
-  try {
-    sessionStorage.setItem(STORAGE_KEY, "1");
-  } catch (e) {
-    /* 保存できなくても表示自体は続行する（今回のみ表示されるという前提が
-       次回以降保たれないだけで、致命的ではない） */
-  }
-
   overlay.hidden = false;
+  if (reduceMotion) overlay.classList.add("is-reduced-motion");
 
   var logo = overlay.querySelector(".brand-opening-logo");
   var glow = overlay.querySelector(".brand-opening-glow");
@@ -71,7 +59,12 @@
   }
 
   function leave() {
-    if (overlay.classList.contains("is-leaving")) return;
+    if (dismissed || overlay.classList.contains("is-leaving")) return;
+    if (reduceMotion) {
+      // 視差効果を減らす設定時：フェード・光の演出を行わず即座に現行TOPへ。
+      finish();
+      return;
+    }
     // STEP02：ロゴ内の星・アーチ付近の光を広げてから、光の余韻とともに
     // ロゴ・背景を一緒にフェードアウトする（別々のタイミングにせず、
     // overlay自体のopacity遷移1本に乗せることで滑らかさを保つ）。
@@ -80,13 +73,19 @@
     timers.push(setTimeout(finish, FADE_OUT_MS));
   }
 
-  // 画面タップ／クリックでスキップ（即座にフェードアウトへ移行）
+  // 画面タップ／クリックでスキップ
   overlay.addEventListener("click", function () {
     clearTimers();
     leave();
   });
 
   function startSequence() {
+    if (reduceMotion) {
+      // 静止ロゴを即座に表示（フェードイン・光の演出は行わない）。
+      if (logo) logo.classList.add("is-visible");
+      timers.push(setTimeout(leave, REDUCED_MOTION_HOLD_MS));
+      return;
+    }
     requestAnimationFrame(function () {
       if (logo) logo.classList.add("is-visible");
     });

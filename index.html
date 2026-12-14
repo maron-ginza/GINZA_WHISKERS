@@ -34,14 +34,17 @@
 </head>
 <body>
 
-<!-- ブランドオープニング演出（2026-12-14追加、2026-12-14 3段階構成に修正）。
-     独立した入口ページは作らず、既存TOPに重ねるオーバーレイ方式。hiddenは
-     HTML側の既定値で、js/brand-opening.jsが条件（セッション内初回・
-     reduced-motion設定なし）を満たす場合のみ解除する。既存のheader/main/
-     footer・URL・リンク・言語切替・SEO関連メタデータは一切変更していない。
-     .brand-opening-glowはロゴ画像内のゴールドの星・アーチの位置
-     （実測でおよそ画像高さの26〜31%の位置）に合わせた装飾要素で、
-     ロゴ画像自体（文字・デザイン・比率）は変更していない。 -->
+<!-- ブランドオープニング演出（2026-12-14追加、2026-12-14 3段階構成に修正、
+     2026-12-14 表示条件を変更）。独立した入口ページは作らず、既存TOPに
+     重ねるオーバーレイ方式。hiddenはHTML側の既定値で、
+     js/brand-opening.jsがTOPアクセス・再読み込みのたびに毎回解除する
+     （sessionStorageによる「セッション内初回のみ」の制限は廃止）。
+     視差効果を減らす設定（prefers-reduced-motion: reduce）が有効な場合は
+     光・フェードを省略し、静止ロゴを短時間表示してから現行TOPへ切り替える。
+     既存のheader/main/footer・URL・リンク・言語切替・SEO関連メタデータは
+     一切変更していない。.brand-opening-glowはロゴ画像内のゴールドの星・
+     アーチの位置（実測でおよそ画像高さの26〜31%の位置）に合わせた装飾
+     要素で、ロゴ画像自体（文字・デザイン・比率）は変更していない。 -->
 <div id="brand-opening" class="brand-opening" hidden aria-hidden="true">
   <div class="brand-opening-logo-wrap">
     <img class="brand-opening-logo" src="images/brand/ginza-whiskers-opening-logo.jpg"

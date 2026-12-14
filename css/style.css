@@ -3096,3 +3096,13 @@ html[lang="ja"] .cg-nowrap-tail {
   opacity: 1;
   transform: translate(-50%, -50%) scaleX(1.25);
 }
+
+/* 2026-12-14追加：視差効果を減らす設定時、js/brand-opening.jsが
+   overlayへ付与するクラス。フェードイン・フェードアウト・光の演出の
+   トランジションをすべて無効化し、静止ロゴの表示→瞬時の非表示のみにする
+   （opacity自体の値はJS側でis-visibleクラスを使って即時反映する）。 */
+.brand-opening.is-reduced-motion,
+.brand-opening.is-reduced-motion .brand-opening-logo,
+.brand-opening.is-reduced-motion .brand-opening-glow {
+  transition: none;
+}
