@@ -18,8 +18,11 @@
   if (!overlay) return;
 
   var STORAGE_KEY = "gw-opening-shown";
+  // STEP01（フェードイン0.3秒＋保持1.4秒＝表示1.7秒、仕様の目安1.5〜2秒に収まる）
+  // → STEP02（光の演出とともに0.5秒でフェードアウト）→ 合計2.2秒
+  // （仕様の目安2〜2.5秒に収まる）。
   var FADE_IN_MS = 300;
-  var HOLD_MS = 1200;
+  var HOLD_MS = 1400;
   var FADE_OUT_MS = 500;
 
   var reduceMotion = false;
@@ -49,6 +52,7 @@
   overlay.hidden = false;
 
   var logo = overlay.querySelector(".brand-opening-logo");
+  var glow = overlay.querySelector(".brand-opening-glow");
   var dismissed = false;
   var timers = [];
 
@@ -68,6 +72,10 @@
 
   function leave() {
     if (overlay.classList.contains("is-leaving")) return;
+    // STEP02：ロゴ内の星・アーチ付近の光を広げてから、光の余韻とともに
+    // ロゴ・背景を一緒にフェードアウトする（別々のタイミングにせず、
+    // overlay自体のopacity遷移1本に乗せることで滑らかさを保つ）。
+    if (glow) glow.classList.add("is-active");
     overlay.classList.add("is-leaving");
     timers.push(setTimeout(finish, FADE_OUT_MS));
   }

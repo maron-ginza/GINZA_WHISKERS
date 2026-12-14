@@ -3011,12 +3011,19 @@ html[lang="ja"] .cg-nowrap-tail {
 }
 
 /* ==========================================================
-   ブランドオープニング演出（2026-12-14追加、index.html専用）。
-   セッション内の初回TOPアクセス時のみ、js/brand-opening.jsが
-   #brand-opening のhidden属性を外して表示する。背景色#000326は
-   images/brand/ginza-whiskers-opening-logo.jpg の背景（濃紺）の
-   実ピクセル値を測定した値で、ロゴ画像自体の色・文字・デザインは
-   変更していない。
+   ブランドオープニング演出（2026-12-14追加、2026-12-14 3段階構成に修正、
+   index.html専用）。セッション内の初回TOPアクセス時のみ、
+   js/brand-opening.jsが #brand-opening のhidden属性を外して表示する。
+   背景色#000326はimages/brand/ginza-whiskers-opening-logo.jpg の背景
+   （濃紺）の実ピクセル値を測定した値で、ロゴ画像自体の色・文字・
+   デザインは変更していない。
+
+   STEP01 ロゴ表示→STEP02 光の演出とともにフェードアウト、の2段階。
+   .brand-opening-logo-wrapの横幅がロゴの表示サイズを決め、スマホ
+   （900px以下）では画面横幅の約93%（90〜95%の目安の範囲内）、PCでは
+   画面幅に応じて360〜560pxの範囲で拡大する。いずれもvh基準の上限も
+   併用し、横長の画面やブラウザの高さが低い場合でもロゴが見切れない
+   ようにしている。
    ========================================================== */
 .brand-opening {
   position: fixed;
@@ -3027,7 +3034,7 @@ html[lang="ja"] .cg-nowrap-tail {
   justify-content: center;
   background: #000326;
   cursor: pointer;
-  transition: opacity 0.5s ease; /* フェードアウト0.5秒 */
+  transition: opacity 0.5s ease; /* STEP02：光の演出とともに0.5秒でフェードアウト */
 }
 
 .brand-opening[hidden] {
@@ -3038,14 +3045,54 @@ html[lang="ja"] .cg-nowrap-tail {
   opacity: 0;
 }
 
+.brand-opening-logo-wrap {
+  position: relative;
+  width: min(clamp(360px, 32vw, 560px), 75vh);
+}
+
+@media (max-width: 900px) {
+  .brand-opening-logo-wrap {
+    width: min(93vw, 85vh, 560px);
+  }
+}
+
 .brand-opening-logo {
-  width: min(56vw, 320px);
+  display: block;
+  width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
   opacity: 0;
-  transition: opacity 0.3s ease; /* フェードイン0.3秒 */
+  transition: opacity 0.3s ease; /* STEP01：フェードイン0.3秒 */
 }
 
 .brand-opening-logo.is-visible {
   opacity: 1;
+}
+
+/* STEP02：ロゴ内のゴールドの星・アーチ（実測でおよそ画像高さの26〜31%の
+   位置、横方向にはほぼ全幅に広がる）を起点に、控えめな光が横方向へ
+   広がってから、ブランドロゴ・背景とともにフェードアウトする演出。
+   点滅・明滅はさせず、opacity/transformの一方向トランジションのみを使う。 */
+.brand-opening-glow {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: 68%;
+  height: 10%;
+  transform: translate(-50%, -50%) scaleX(0.15);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(230, 205, 148, 0.85) 0%,
+    rgba(230, 205, 148, 0.35) 45%,
+    rgba(230, 205, 148, 0) 75%
+  );
+  filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.45s ease;
+}
+
+.brand-opening-glow.is-active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scaleX(1.25);
 }
