@@ -432,6 +432,37 @@ h1, h2, h3 {
   margin-bottom: 0.6em;
 }
 
+/* 2026-12-14追加：SEO改善STEP02、about.html専用の書体・余白調整。
+   .about-body／.about-listはprivacy.htmlとも共有するクラスのため、
+   body.about-pageで二重にスコープし、about.html以外（privacy.html）の
+   表示には影響しないようにしている。見出し（上記.about-body h2）の
+   ゴールド系配色・Noto Serif JPは変更していない。 */
+.about-page .about-body h2 {
+  margin-top: 36px;
+}
+
+.about-page .about-body p,
+.about-page .about-list li {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: #e5e2dc;
+  max-width: 640px;
+}
+
+.about-page .about-body p {
+  margin: 0 0 20px;
+}
+
+@media (max-width: 480px) {
+  .about-page .about-body p,
+  .about-page .about-list li {
+    font-size: 16px;
+  }
+}
+
 .policy-date {
   color: var(--color-ink-muted);
   font-size: 0.85rem;
@@ -2842,7 +2873,62 @@ html[lang="ja"] .cg-nowrap-tail {
   }
 }
 
+/* 2026-12-14追加：SEO改善STEP01、「代表的な回」セクション用のリスト。
+   .about-listと同系統の落ち着いた一覧表示（装飾枠なし、区切り線のみ）。 */
+.diary-episode-list {
+  list-style: none;
+  margin: 1.4em 0;
+  padding: 0;
+}
+
+.diary-episode-list li {
+  padding: 0.9em 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.diary-episode-list li:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.diary-episode-title {
+  display: block;
+  font-family: var(--font-serif);
+  color: var(--color-gold-light);
+  margin-bottom: 0.3em;
+}
+
+.diary-episode-desc {
+  display: block;
+  color: var(--color-ink-muted);
+  font-size: 0.92rem;
+}
+
+/* 2026-12-14追加：SEO改善STEP02、showa-romance-diary.html専用の書体・
+   余白調整。body.diary-pageでスコープしているため、.lead・.sectionなど
+   他ページと共有するクラスを上書きしても本ページ以外には影響しない。
+   見出し（h1・diary-note-heading等）の配色・フォントは変更していない。 */
+.diary-page .section {
+  padding: 36px 0;
+}
+
+.diary-page .lead,
+.diary-page .diary-episode-desc {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: #e5e2dc;
+  max-width: 640px;
+  margin: 0 0 20px;
+}
+
 @media (max-width: 480px) {
+  .diary-page .lead,
+  .diary-page .diary-episode-desc {
+    font-size: 16px;
+  }
+
   .diary-h1-line2 {
     display: block;
   }
