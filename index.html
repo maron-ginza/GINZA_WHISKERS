@@ -28,8 +28,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<!-- 2026-12-14追加：ブランドオープニング演出用ロゴの先読み（SEO・メタデータには無関係）。
+     演出自体がsessionStorage条件等で表示されない場合もあるが、先読み自体は無害。 -->
+<link rel="preload" as="image" href="images/brand/ginza-whiskers-opening-logo.jpg">
 </head>
 <body>
+
+<!-- ブランドオープニング演出（2026-12-14追加）。独立した入口ページは作らず、
+     既存TOPに重ねるオーバーレイ方式。hiddenはHTML側の既定値で、
+     js/brand-opening.jsが条件（セッション内初回・reduced-motion設定なし）を
+     満たす場合のみ解除する。既存のheader/main/footer・URL・リンク・
+     言語切替・SEO関連メタデータは一切変更していない。 -->
+<div id="brand-opening" class="brand-opening" hidden aria-hidden="true">
+  <img class="brand-opening-logo" src="images/brand/ginza-whiskers-opening-logo.jpg"
+       width="1254" height="1254" alt="GINZA WHISKERS" fetchpriority="high">
+</div>
+<script src="js/brand-opening.js"></script>
 
 <header class="site-header">
   <div class="container header-inner">

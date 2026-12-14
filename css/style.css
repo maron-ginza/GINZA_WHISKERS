@@ -3009,3 +3009,43 @@ html[lang="ja"] .cg-nowrap-tail {
     display: block;
   }
 }
+
+/* ==========================================================
+   ブランドオープニング演出（2026-12-14追加、index.html専用）。
+   セッション内の初回TOPアクセス時のみ、js/brand-opening.jsが
+   #brand-opening のhidden属性を外して表示する。背景色#000326は
+   images/brand/ginza-whiskers-opening-logo.jpg の背景（濃紺）の
+   実ピクセル値を測定した値で、ロゴ画像自体の色・文字・デザインは
+   変更していない。
+   ========================================================== */
+.brand-opening {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000326;
+  cursor: pointer;
+  transition: opacity 0.5s ease; /* フェードアウト0.5秒 */
+}
+
+.brand-opening[hidden] {
+  display: none;
+}
+
+.brand-opening.is-leaving {
+  opacity: 0;
+}
+
+.brand-opening-logo {
+  width: min(56vw, 320px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.3s ease; /* フェードイン0.3秒 */
+}
+
+.brand-opening-logo.is-visible {
+  opacity: 1;
+}
