@@ -225,22 +225,24 @@
                過去の記録として削除・変更せず保持している。母艦内の独立
                ページへの内部遷移のため、他の内部遷移LPと同じくtarget="_blank"・
                relは外し同一タブ遷移に統一（1・2本目のnoteリンクは外部サイト
-               のため従来どおりtarget="_blank"を維持）。 -->
+               のため従来どおりtarget="_blank"を維持）。
+               2026-12-15：Club Charmantコンテンツ連携改修の微調整指示により、
+               noteマガジン（固定リンク）への2つ目のリンクを削除した。常設LP
+               （showa-romance-live.html）への紹介リンクと役割が重複していた
+               ため（どちらも「LIVEを見る／紹介」の導線）。常設LP側へ文言を
+               「銀座昭和浪漫倶楽部LIVEを見る」に統一し、重複を解消した。
+               noteマガジンのURL自体は削除しておらず、LIVEセクション内の他の
+               note導線には影響しない。 -->
           <p class="cc-face-cta cc-face-cta--multi">
             <a class="cc-note-link"
                href="https://note.com/ginza_whiskers/n/nec3e229d2818"
                target="_blank" rel="noopener noreferrer"
-               data-text-ja="📚 初めての方へ｜LIVE初参加ガイド"
-               data-text-en="First time? Read the LIVE guide">📚 初めての方へ｜LIVE初参加ガイド</a>
-            <a class="cc-note-link"
-               href="https://note.com/ginza_whiskers/m/m0f03ad5fe973"
-               target="_blank" rel="noopener noreferrer"
-               data-text-ja="🎤 銀座昭和浪漫倶楽部LIVEを見る"
-               data-text-en="Explore Ginza Showa Roman Club LIVE">🎤 銀座昭和浪漫倶楽部LIVEを見る</a>
+               data-text-ja="初めての方へ｜LIVE初参加ガイド"
+               data-text-en="First time? Read the LIVE guide">初めての方へ｜LIVE初参加ガイド</a>
             <a class="cc-note-link"
                href="../showa-romance-live.html"
-               data-text-ja="銀座昭和浪漫倶楽部LIVEのご紹介"
-               data-text-en="About Ginza Showa Romance Club LIVE">銀座昭和浪漫倶楽部LIVEのご紹介</a>
+               data-text-ja="銀座昭和浪漫倶楽部LIVEを見る"
+               data-text-en="Explore Ginza Showa Romance Club LIVE">銀座昭和浪漫倶楽部LIVEを見る</a>
           </p>
         </div>
       </div>
@@ -315,7 +317,7 @@
     <div class="container narrow">
       <p class="eyebrow">LIVE</p>
       <h2 data-text-ja="初めての Charmant は、LIVE から。" data-text-en="Your first Charmant starts with a LIVE night.">初めての Charmant は、LIVE から。</h2>
-      <span class="cc-sublabel" data-text-ja="銀座昭和浪漫倶楽部" data-text-en="Ginza Showa Romance Club">銀座昭和浪漫倶楽部</span>
+      <span class="cc-sublabel" data-text-ja="銀座昭和浪漫倶楽部LIVE" data-text-en="Ginza Showa Romance Club LIVE">銀座昭和浪漫倶楽部LIVE</span>
       <div class="cc-prose">
         <p data-text-ja="月に一度、Club Charmant では「銀座昭和浪漫倶楽部」の夜を開いています。昭和の銀座が育んだ音楽と語りを、舞台と客席の近い距離でともにする時間です。"
            data-text-en="Once a month, Club Charmant hosts a night called &ldquo;Ginza Showa Romance Club.&rdquo; It&rsquo;s a time to share the music and stories that Showa-era Ginza nurtured, in a space where stage and seats sit close together.">
@@ -323,7 +325,39 @@
           昭和の銀座が育んだ音楽と語りを、舞台と客席の近い距離でともにする時間です。
         </p>
       </div>
+
+      <!-- 2026-12-15追加：Club Charmantコンテンツ連携改修 STEP02。銀座昭和浪漫
+           倶楽部LIVEがClub Charmantの文化体験企画の一つであることを明示する
+           紹介カードを、既存LIVEセクションの拡張として追加。既存の説明文・
+           お問い合わせボタンは変更せず、showa-romance-live.html（既存の常設LP）
+           への新規CTAをこのセクション内に新設する。note記事一覧はここに重複
+           掲載せず、LIVEコンテンツの管理は既存LPに一元化したまま。 -->
+      <p class="cc-live-catch"
+         data-text-ja="音楽とともに、昭和へ旅する夜。"
+         data-text-en="A night when music carries you back to the Showa era.">
+        音楽とともに、昭和へ旅する夜。
+      </p>
+      <div class="cc-prose">
+        <p data-text-ja="昭和の名曲と、その時代にまつわる物語。"
+           data-text-en="Beloved songs of the Showa era, and the stories behind them.">
+          昭和の名曲と、その時代にまつわる物語。
+        </p>
+        <p data-text-ja="歌い、語らい、懐かしい記憶を分かち合う。"
+           data-text-en="Singing, talking, and sharing nostalgic memories together.">
+          歌い、語らい、懐かしい記憶を分かち合う。
+        </p>
+        <p data-text-ja="Club Charmantで開催される、大人のための音楽文化体験です。"
+           data-text-en="A music and culture experience for adults, held at Club Charmant.">
+          Club Charmantで開催される、大人のための音楽文化体験です。
+        </p>
+      </div>
+
+      <!-- 2026-12-15：微調整指示によりボタン順を変更。PC：左＝LIVEを見る
+           （金・.btn）／右＝問い合わせる（白・.btn-outline）。.cc-section-cta
+           はdisplay:flexのため、DOM順の先頭＝左（PC）／上段（モバイル折り返し時）
+           となる。HTML順を入れ替えるだけで両条件を同時に満たす。 -->
       <p class="cc-section-cta">
+        <a href="../showa-romance-live.html" class="btn" data-text-ja="銀座昭和浪漫倶楽部LIVEを見る →" data-text-en="Explore Ginza Showa Romance Club LIVE &rarr;">銀座昭和浪漫倶楽部LIVEを見る →</a>
         <a href="#contact" class="btn btn-outline" data-text-ja="LIVE について問い合わせる" data-text-en="Ask about LIVE nights">LIVE について問い合わせる</a>
       </p>
     </div>

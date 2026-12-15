@@ -917,7 +917,22 @@ a.content-card:hover {
 }
 
 .cc-section-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
   margin: 2.6em 0 0;
+}
+
+/* 2026-12-15追加：LIVEセクションの紹介カード（STEP02）用キャッチコピー。
+   見出し（h2）ほど大きくせず、本文（.cc-prose）より一段目立つ中間の
+   トーンにする。 */
+.cc-live-catch {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--color-gold-light);
+  letter-spacing: 0.04em;
+  margin: 0.2em 0 1.2em;
 }
 
 .cc-note {
