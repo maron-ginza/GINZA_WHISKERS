@@ -182,6 +182,54 @@
           </p>
         </div>
       </div>
+
+      <!-- 2026-12-15改訂：Club Charmant Instagram動画連携をMOVIE COLLECTION
+           （動画ギャラリー）方式に変更。既存の写真・紹介文・「三つの顔」構成は
+           上記のまま変更せず、01（建物）の下にギャラリーを追加する。
+           Instagramの投稿画面（白背景カード）は通常表示では一切出さず、
+           独自デザインのサムネイル＋再生アイコンのみを表示する。クリックすると
+           ページ下部の共通モーダル（#cc-movie-modal、1ページに1つのみ）に
+           Instagram公式埋め込みプレーヤーを読み込む。共通クラス（.cc-movie-*）
+           とJS（js/cc-movie-collection.js）は02（音楽）・03（文化）にも
+           そのまま再利用できる（STEP06拡張性要件）。動画が1本の場合は
+           左右矢印を自動的に隠し、2本以上になった時だけ横スクロール
+           ギャラリーとして機能する（js/cc-movie-collection.js側で判定）。 -->
+      <div class="cc-movie-collection">
+        <p class="cc-movie-collection-label">MOVIE COLLECTION</p>
+        <p class="cc-movie-collection-catch"
+           data-text-ja="映像で感じる、Club Charmant。"
+           data-text-en="Feel Club Charmant, in motion.">
+          映像で感じる、Club Charmant。
+        </p>
+        <div class="cc-movie-track-wrap">
+          <button type="button" class="cc-movie-nav cc-movie-nav--prev" aria-label="前の動画 / Previous video">&lsaquo;</button>
+          <ul class="cc-movie-track">
+            <!-- 動画を追加する場合は、この<li>を複製してdata-video-url／
+                 サムネイル画像／タイトルを差し替えるだけでよい（STEP04）。 -->
+            <li class="cc-movie-item">
+              <button type="button" class="cc-movie-thumb-btn"
+                      data-video-url="https://www.instagram.com/reel/DguUbG8BEtR/">
+                <img class="cc-movie-thumb-img"
+                     src="../images/club-charmant/charmant-movie-01-thumb.jpg"
+                     width="720" height="1280"
+                     alt="銀座の隠れ家で、特別な夜を。Instagramリール動画のサムネイル。"
+                     data-alt-ja="銀座の隠れ家で、特別な夜を。Instagramリール動画のサムネイル。"
+                     data-alt-en="Thumbnail for the Instagram Reel, &ldquo;A hidden hideaway in Ginza, for an extraordinary night.&rdquo;"
+                     loading="lazy">
+                <span class="cc-movie-play-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg>
+                </span>
+              </button>
+              <p class="cc-movie-item-title"
+                 data-text-ja="銀座の隠れ家で、特別な夜を。"
+                 data-text-en="A hidden hideaway in Ginza, for an extraordinary night.">
+                銀座の隠れ家で、特別な夜を。
+              </p>
+            </li>
+          </ul>
+          <button type="button" class="cc-movie-nav cc-movie-nav--next" aria-label="次の動画 / Next video">&rsaquo;</button>
+        </div>
+      </div>
     </div>
 
     <!-- 顔2：音楽・LIVE -->
@@ -415,6 +463,23 @@
     </div>
   </section>
 
+  <!-- 2026-12-15追加：MOVIE COLLECTION共通モーダル（ページに1つのみ）。
+       01（建物）・将来の02（音楽）・03（文化）のギャラリーから共通で
+       呼び出す。閉じるとcc-movie-modal-embedの中身を空にしてiframeごと
+       破棄する＝確実に再生を停止する。 -->
+  <div class="cc-movie-modal" id="cc-movie-modal" hidden>
+    <div class="cc-movie-modal-backdrop" data-cc-movie-close></div>
+    <div class="cc-movie-modal-panel" role="dialog" aria-modal="true" aria-label="動画プレーヤー">
+      <button type="button" class="cc-movie-modal-close" data-cc-movie-close aria-label="閉じる / Close">&times;</button>
+      <div class="cc-movie-modal-embed" id="cc-movie-modal-embed"></div>
+      <p class="cc-movie-modal-fallback">
+        <a id="cc-movie-modal-link" href="#" target="_blank" rel="noopener noreferrer"
+           data-text-ja="再生できない場合はInstagramで見る"
+           data-text-en="If playback doesn&rsquo;t start, view on Instagram">再生できない場合はInstagramで見る</a>
+      </p>
+    </div>
+  </div>
+
 </main>
 
 <footer class="site-footer">
@@ -430,5 +495,12 @@
 </footer>
 
 <script src="../js/main.js"></script>
+<!-- 2026-12-15追加：Instagram公式埋め込み用スクリプト。モーダルを開いた
+     タイミングでblockquoteを挿入し、window.instgrm.Embeds.process()で
+     都度処理する（js/cc-movie-collection.js側）。スクリプトタグ自体は
+     1つのみ設置（STEP06：今後02・03にギャラリーを追加してもこのタグは
+     そのまま再利用できる）。 -->
+<script async src="https://www.instagram.com/embed.js"></script>
+<script src="../js/cc-movie-collection.js" defer></script>
 </body>
 </html>

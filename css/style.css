@@ -2040,6 +2040,257 @@ html[lang="ja"] .cg-nowrap-tail {
   }
 }
 
+/* 2026-12-15追加：「三つの顔」各ブロックに任意で追加するMOVIE COLLECTION
+   （動画ギャラリー）。STEP06：01建物で初導入、02音楽・03文化にも同一クラス
+   （.cc-movie-*）とjs/cc-movie-collection.jsをそのまま再利用できる共通仕様。
+   Instagramの投稿画面（白背景）は通常表示に出さず、独自デザインの
+   サムネイル＋再生アイコンのみを表示する。動画1本の場合は
+   .cc-movie-collection--single が付与され、左右矢印を隠す
+   （js/cc-movie-collection.js側で判定）。2本以上になった時だけ
+   .cc-movie-track が横スクロールギャラリーとして機能する。 */
+.cc-movie-collection {
+  margin-top: 2.2em;
+  padding-top: 2.2em;
+  border-top: 1px solid var(--color-border);
+}
+
+.cc-movie-collection-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 0.4em;
+}
+
+.cc-movie-collection-catch {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+  font-size: 1.1rem;
+  margin: 0 0 1.2em;
+}
+
+.cc-movie-track-wrap {
+  position: relative;
+}
+
+.cc-movie-track {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cc-movie-collection--single .cc-movie-track {
+  overflow-x: visible;
+}
+
+.cc-movie-item {
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+}
+
+.cc-movie-collection--single .cc-movie-item {
+  flex-basis: 220px;
+}
+
+.cc-movie-thumb-btn {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+  cursor: pointer;
+}
+
+.cc-movie-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cc-movie-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(11, 11, 12, 0.55);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold-light);
+  transition: background 0.25s ease;
+}
+
+.cc-movie-thumb-btn:hover .cc-movie-play-icon {
+  background: var(--color-gold);
+  color: var(--color-bg);
+}
+
+/* 2026-12-15改訂：視認性確保のため、本文で使う.cc-prose系のink-mutedより
+   明るいink（見出しと同じ基調色）に変更し、font-weightも太くした。 */
+.cc-movie-item-title {
+  margin: 0.7em 0 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+}
+
+.cc-movie-nav {
+  display: none;
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold);
+  background: var(--color-bg);
+  color: var(--color-gold-light);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.cc-movie-nav--prev {
+  left: -14px;
+}
+
+.cc-movie-nav--next {
+  right: -14px;
+}
+
+@media (min-width: 720px) {
+  /* PC版：サムネイル横幅を240px程度に調整（9:16の比率は.cc-movie-thumb-btn
+     のaspect-ratioで維持されるため、幅を変えても縦横比は崩れない）。 */
+  .cc-movie-item,
+  .cc-movie-collection--single .cc-movie-item {
+    flex-basis: 240px;
+  }
+
+  .cc-movie-nav {
+    display: flex;
+  }
+}
+
+/* 矢印はjs/cc-movie-collection.js側でhidden属性を付け外しして表示判定する
+   （動画1本の場合・2本以上でも実際に横スクロールが不要な幅の場合は常に
+   非表示）。クラスセレクタのみの display:flex（上の@media）より詳細度を
+   上げ、hidden属性が確実に優先されるようにする。 */
+.cc-movie-nav[hidden] {
+  display: none;
+}
+
+/* MOVIE COLLECTION共通モーダル。既存のinstagram-mediaデフォルト幅
+   （最大540px）は使わず、モーダルパネル自体の幅を360px程度に抑え、
+   動画を必要以上に大きく見せない（STEP05）。 */
+.cc-movie-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cc-movie-modal[hidden] {
+  display: none;
+}
+
+.cc-movie-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 11, 12, 0.85);
+}
+
+body.cc-movie-modal-open {
+  overflow: hidden;
+}
+
+.cc-movie-modal-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 44px 16px 20px;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+}
+
+.cc-movie-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cc-movie-modal-close:hover {
+  color: var(--color-gold-light);
+  border-color: var(--color-gold);
+}
+
+.cc-movie-modal-embed {
+  min-height: 300px;
+}
+
+.cc-movie-modal-embed .instagram-media {
+  margin: 0 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 360px !important;
+}
+
+.cc-movie-modal-fallback {
+  margin: 0.8em 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.cc-movie-modal-fallback a {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink-muted);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 2px;
+}
+
+.cc-movie-modal-fallback a:hover {
+  color: var(--color-gold-light);
+  border-color: var(--color-gold);
+}
+
 /* 2026-09-25 追加：LIVE/Privateの橋渡しとなる短い一文セクション
    （「通常利用は紹介制。初めての方はLIVEまたは貸切相談から」）。
    通常の .section より上下の余白を絞った控えめな仕切り。 */
